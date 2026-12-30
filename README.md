@@ -1,45 +1,43 @@
-# Md. Zahidul Islam Mehedi — Portfolio Website
+# MohammedZIMS — Portfolio
 
-A single-page, animated, responsive personal portfolio for a Backend Developer & AI Researcher. Built with plain HTML5, CSS3, and vanilla JavaScript — no build tools, no framework, no backend.
+Static, dependency-free portfolio (Tailwind via CDN). Dark/light theme, floating quick menu.
 
-## File Structure
+## File structure
 
 ```
 portfolio-site/
 ├── index.html          # Markup + <head> SEO/social metadata
-├── style.css            # All styles (dark/light theme via CSS variables)
-├── script.js             # All behavior (theme, nav, animations, filters, contact form)
-├── README.md             # This file
+├── style.css           # All styles (dark/light theme via CSS variables)
+├── script.js           # All behavior (theme, nav, animations, filters, contact form)
+├── README.md           # This file
 └── assets/
-    └── image/            # Place project thumbnails, avatar photo, and og-preview.png here
+    └── image/          # Place project thumbnails, avatar photo, and og-preview.png here
 ```
 
-## Sections
+## Run locally
 
-- **Hero** — animated typewriter intro, avatar with rotating gradient rings, animated stat counters
-- **About** — professional summary, stat grid, personal info panel with live Bangladesh time
-- **Projects** — filterable grid (All / Backend / AI-Research / Hardware / Graphics) with show more/less
-- **Skills** — categorized tag grid
-- **Education / Credentials** — academic history, certifications, strengths, languages, volunteer work
-- **Contact** — direct contact links, functional message form (see setup below), floating quick-contact menu
+Open `index.html` in a browser, or serve the folder:
 
+```bash
+python3 -m http.server 8000   # then visit http://localhost:8000
+```
 
-## Tech Stack
+## Features
 
-| Layer | Technology |
-|---|---|
-| Markup | HTML5 |
-| Styling | CSS3 (custom properties, Grid, Flexbox, keyframe animations) |
-| Behavior | Vanilla JavaScript (ES6+) |
-| Icons | Font Awesome 6.5.0 (CDN) |
-| Fonts | Google Fonts — Outfit, JetBrains Mono (CDN) |
-| 3D | Three.js r128 (CDN, `unpkg.com/three@0.128.0`) — hero avatar wireframe scene only |
-| Form backend | Formspree (no server code required) |
-| Storage | Browser `localStorage` (theme preference only) |
+- **Show More Projects**: shows 6 cards first with "Showing 6 of 8 projects" and a **Show More Projects (+2)** button. It works with the filters, and **Show Less** collapses and scrolls back to the section. Change `PROJECT_LIMIT` in `script.js`.
+- **Floating menu** (bottom-right, two vertical buttons):
+  1. **Contact** opens a flyout with GitHub, LinkedIn, Facebook and Email brand icons.
+  2. **Back to top** appears after scrolling, and its ring shows scroll progress.
+- **Smooth motion**: hero entrance, staggered scroll reveals, eased card entrances and hover lifts. Honors the reduced-motion setting.
+- **Mobile**: the hero portrait card and the about photo appear before their text on small screens.
+- Dark/light theme, live Bangladesh clock, scroll-spy nav, project filters.
 
+## Customize
 
-Full color, typography, layout, and motion guidelines are documented separately in the project's design specification.
+- **Email / social links**: edit `CONFIG.email` in `script.js`. Social links live in the floating menu, contact section and footer of `index.html`.
+- **Images**: the pages currently use remote image URLs. To use local files, drop them in `assets/image/` and change the `src` in `index.html`, e.g. `assets/image/avatar.jpg`. Add `og-preview.png` (1200x630) for link previews.
+- **Canonical / OG URL**: update the `canonical` link in `index.html` to your real domain.
 
----
+## Deploy
 
-© 2026 Md. Zahidul Islam Mehedi
+Push the folder to GitHub and enable Pages, or drag it onto Netlify / Vercel.
