@@ -11,7 +11,7 @@ portfolio-site/
 ├── script.js           # All behavior (theme, nav, animations, filters, contact form)
 ├── README.md           # This file
 └── assets/
-    └── image/          # Place project thumbnails, avatar photo, and og-preview.png here
+    └── image/          # Place project thumbnails, avatar photo, and metaImage.png here
 ```
 
 ## Run locally
@@ -35,7 +35,7 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 ## Customize
 
 - **Email / social links**: edit `CONFIG.email` in `script.js`. Social links live in the floating menu, contact section and footer of `index.html`.
-- **Images**: the pages currently use remote image URLs. To use local files, drop them in `assets/image/` and change the `src` in `index.html`, e.g. `assets/image/avatar.jpg`. Add `og-preview.png` (1200x630) for link previews.
+- **Images**: the pages currently use remote image URLs. To use local files, drop them in `assets/image/` and change the `src` in `index.html`, e.g. `assets/image/avatar.jpg`. The social preview image is `assets/image/metaImage.png` (referenced by `og:image` and `twitter:image` in `index.html`).
 - **Canonical / OG URL**: update the `canonical` link in `index.html` to your real domain.
 
 ## Deploy
